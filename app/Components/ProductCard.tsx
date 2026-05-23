@@ -1,4 +1,7 @@
 export default function ProductCard({ name, price, image }: { name: string, price: string, image: string }) {
+  // إذا لم تكن هناك صورة، استخدم شعار البقالة logo.png كبديل
+  const displayImage = image || '/logo.png';
+
   return (
     <div style={{ 
       background: '#ffffff',
@@ -21,8 +24,10 @@ export default function ProductCard({ name, price, image }: { name: string, pric
         overflow: 'hidden'
       }}>
         <img 
-          src={image} 
+          src={displayImage} 
           alt={name} 
+          // سطر الأمان: إذا لم يجد الصورة، يعرض الشعار logo.png
+          onError={(e) => { (e.target as HTMLImageElement).src = '/logo.png' }}
           style={{ width: '100%', height: '100%', objectFit: 'contain' }} 
         />
       </div>

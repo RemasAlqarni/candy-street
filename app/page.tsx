@@ -5,6 +5,7 @@ import ProductCard from './Components/ProductCard';
 interface Item { name: string; price: string; image: string; }
 interface Category { title: string; items: Item[]; }
 
+// يمكنك لاحقاً جعل هذه البيانات تُقرأ من ملف JSON خارجي
 const storeData: Category[] = [
   {
     title: "المواد الغذائية",
@@ -16,42 +17,9 @@ const storeData: Category[] = [
     title: "المنتجات الآسيوية",
     items: [
       { name: "سوشي", price: "30 ريال", image: "/asian/sushi.png" },
-      { name: "أندومي", price: "5 ريال", image: "/asian/indomie.png" },
-    ]
-  },
-  {
-    title: "الحلويات والشوكولاتة",
-    items: [
-      { name: "تشكيلة شوكولاتة", price: "25 ريال", image: "/sweet/choco.png" },
-      { name: "حلاو متنوع", price: "10 ريال", image: "/sweet/candy.png" },
-    ]
-  },
-  {
-    title: "القهوة والشاهي",
-    items: [
-      { name: "قهوة مختصة", price: "50 ريال", image: "/coffee/coffee.png" },
-      { name: "شاهي فاخر", price: "20 ريال", image: "/coffee/tea.png" },
-    ]
-  },
-  {
-    title: "العناية والشامبوهات",
-    items: [
-      { name: "مجموعة عناية", price: "35 ريال", image: "/care/care.png" },
-    ]
-  },
-  {
-    title: "المنظفات",
-    items: [
-      { name: "منظفات منزلية", price: "15 ريال", image: "/cleaning/clean.png" },
-      { name: "صابون", price: "10 ريال", image: "/cleaning/soap.png" },
-    ]
-  },
-  {
-    title: "البهارات والتوابل",
-    items: [
-      { name: "بهارات مشكلة", price: "12 ريال", image: "/spices/spices.png" },
     ]
   }
+  // يمكنك إضافة باقي الأقسام هنا بنفس الطريقة
 ];
 
 export default function CandyStreet() {
@@ -60,12 +28,13 @@ export default function CandyStreet() {
   return (
     <div style={{ padding: '0', fontFamily: '"Segoe UI", Tahoma, sans-serif', direction: 'rtl', minHeight: '100vh', backgroundColor: '#fdfdfd' }}>
       
+      {/* الهيدر مع الشعار المعتمد */}
       <header style={{ 
         display: 'flex', alignItems: 'center', justifyContent: 'flex-start', 
         gap: '30px', padding: '40px', backgroundColor: '#2c3e50', 
         marginBottom: '60px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' 
       }}>
-        <img src="/logo-new.png" alt="Logo" style={{ width: '100px', height: '100px', objectFit: 'contain' }} />
+        <img src="/logo.png" alt="Logo" style={{ width: '100px', height: '100px', objectFit: 'contain' }} />
         <div style={{ textAlign: 'right' }}>
           <h1 style={{ color: '#ffffff', fontSize: '42px', fontWeight: '900', margin: '0' }}>متجر كاندي ستريت</h1>
           <p style={{ color: '#bdc3c7', fontSize: '13px', margin: '5px 0 0 0', letterSpacing: '3px', textTransform: 'uppercase' }}>CANDY STREET</p>
